@@ -1,0 +1,207 @@
+/* ========================================
+   ANIMATIONS — Glitch & Cursor Effects
+   File: css/animations.css
+   ======================================== */
+
+/* ---- Глитч-эффект для заголовков ---- */
+/* Базовая позиция для псевдоэлементов */
+.hero-title,
+.footer-cta {
+  position: relative;
+  cursor: default;
+}
+
+/* Псевдоэлементы для слоёв глитча */
+.hero-title:hover::before,
+.hero-title:hover::after,
+.footer-cta:hover::before,
+.footer-cta:hover::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.8;
+  clip-path: inset(0 0 0 0);
+}
+
+/* Верхний слой — красный сдвиг влево */
+.hero-title:hover::before,
+.footer-cta:hover::before {
+  color: #ff0055;
+  animation: glitch-top 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+  z-index: 1;
+}
+
+/* Нижний слой — синий сдвиг вправо */
+.hero-title:hover::after,
+.footer-cta:hover::after {
+  color: #00ddff;
+  animation: glitch-bottom 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+  z-index: 1;
+}
+
+/* Анимация верхнего слоя */
+@keyframes glitch-top {
+  0% {
+    transform: translate(0);
+    clip-path: inset(0 0 90% 0);
+  }
+  20% {
+    transform: translate(-3px, -1px);
+    clip-path: inset(10% 0 70% 0);
+  }
+  40% {
+    transform: translate(2px, 1px);
+    clip-path: inset(30% 0 50% 0);
+  }
+  60% {
+    transform: translate(-2px, 2px);
+    clip-path: inset(50% 0 30% 0);
+  }
+  80% {
+    transform: translate(1px, -2px);
+    clip-path: inset(70% 0 10% 0);
+  }
+  100% {
+    transform: translate(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Анимация нижнего слоя (зеркальная) */
+@keyframes glitch-bottom {
+  0% {
+    transform: translate(0);
+    clip-path: inset(0 0 90% 0);
+  }
+  20% {
+    transform: translate(3px, 1px);
+    clip-path: inset(10% 0 70% 0);
+  }
+  40% {
+    transform: translate(-2px, -1px);
+    clip-path: inset(30% 0 50% 0);
+  }
+  60% {
+    transform: translate(2px, -2px);
+    clip-path: inset(50% 0 30% 0);
+  }
+  80% {
+    transform: translate(-1px, 2px);
+    clip-path: inset(70% 0 10% 0);
+  }
+  100% {
+    transform: translate(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Дополнительный эффект: неоновое свечение при глитче */
+.hero-title:hover,
+.footer-cta:hover {
+  text-shadow: 
+    0 0 10px rgba(255, 85, 0, 0.8),
+    0 0 20px rgba(255, 85, 0, 0.4),
+    0 0 40px rgba(255, 85, 0, 0.2);
+}
+
+/* ---- Кастомный курсор ---- */
+/* Скрываем системный курсор на десктопе */
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+}
+
+/* Базовые стили кастомного курсора */
+#custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-accent, #ff5500);
+  border-radius: 50%;
+  pointer-events: none; /* Не перехватывает клики */
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: 
+    width 0.2s ease, 
+    height 0.2s ease, 
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+  mix-blend-mode: normal;
+  /* Скрываем на мобильных через медиа-запрос */
+  display: none;
+}
+
+/* Показываем курсор только на устройствах с мышью */
+@media (hover: hover) and (pointer: fine) {
+  #custom-cursor {
+    display: block;
+  }
+}
+
+/* Состояние: наведение на интерактивный элемент */
+#custom-cursor.cursor-hover {
+  width: 60px;   /* Увеличение в 3 раза */
+  height: 60px;
+  background-color: var(--color-accent, #ff5500);
+  border-color: transparent;
+  mix-blend-mode: difference; /* Инверсия цвета под курсором */
+  transition-duration: 0.15s; /* Чуть быстрее реакция */
+}
+
+/* Дополнительный эффект: точка в центре курсора */
+#custom-cursor::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  background: var(--color-accent, #ff5500);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.2s ease;
+}
+
+/* Скрываем центральную точку при увеличении */
+#custom-cursor.cursor-hover::after {
+  opacity: 0;
+}
+
+/* ---- Анимация "дрожания" для интерактивных элементов ---- */
+@keyframes microShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+/* Применяем микро-дрожание при глитче (опционально) */
+.hero-title:hover {
+  animation: microShake 0.2s ease-in-out;
+}
+
+/* ---- Уважение к prefers-reduced-motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  #custom-cursor {
+    transition: none !important;
+  }
+  
+  .hero-title:hover::before,
+  .hero-title:hover::after,
+  .footer-cta:hover::before,
+  .footer-cta:hover::after {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+  
+  .hero-title:hover,
+  .footer-cta:hover {
+    text-shadow: none !important;
+    animation: none !important;
+  }
+}

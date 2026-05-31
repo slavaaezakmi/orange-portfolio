@@ -1,0 +1,217 @@
+/* ========================================
+   NEObRUTALISM PORTFOLIO — BASE STYLES
+   ======================================== */
+
+/* ---- CSS Variables ---- */
+:root {
+  /* Цвета */
+  --color-bg: #0d0d11;           /* Глубокий темный фон */
+  --color-accent: #ff5500;       /* Неоновый оранжевый акцент */
+  --color-white: #ffffff;        /* Чистый белый */
+  --color-black: #000000;        /* Глубокий черный */
+  
+  /* Типографика */
+  --font-primary: 'Impact', 'Arial Black', 'Segoe UI', system-ui, sans-serif;
+  --font-size-base: 16px;
+  --font-weight-bold: 900;
+  
+  /* Отступы и границы */
+  --border-thick: 2px solid var(--color-accent);
+  --border-hover-offset: 4px;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 2rem;
+  
+  /* Анимации */
+  --transition-fast: 0.15s ease-in-out;
+  --marquee-duration: 25s;
+}
+
+/* ---- Сброс стилей (minimal reset) ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: var(--font-size-base);
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-white);
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ---- Базовые элементы ---- */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ========================================
+   HEADER STYLES — NEObRUTALISM
+   ======================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-black);
+  border-bottom: var(--border-thick);
+  box-shadow: 0 4px 0 var(--color-accent);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md) var(--spacing-lg);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Логотип */
+.logo {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  color: var(--color-accent);
+  border: var(--border-thick);
+  padding: var(--spacing-sm) var(--spacing-md);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  cursor: pointer;
+}
+
+.logo:hover {
+  transform: translate(var(--border-hover-offset), var(--border-hover-offset));
+  box-shadow: -4px -4px 0 var(--color-white);
+}
+
+/* Навигация */
+.main-nav {
+  /* Адаптивное скрытие для мобильных можно добавить позже */
+}
+
+.nav-list {
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  position: relative;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: var(--border-thick);
+  background: var(--color-black);
+  color: var(--color-white);
+  font-size: 1rem;
+  transition: transform var(--transition-fast), background var(--transition-fast);
+  display: inline-block;
+}
+
+.nav-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  transition: border-color var(--transition-fast);
+}
+
+.nav-link:hover {
+  transform: translate(var(--border-hover-offset), var(--border-hover-offset));
+  background: var(--color-accent);
+  color: var(--color-black);
+  box-shadow: -4px -4px 0 var(--color-white);
+}
+
+.nav-link:active {
+  transform: translate(0, 0);
+}
+
+/* ========================================
+   MARQUEE — Бегущая строка (pure CSS)
+   ======================================== */
+
+.marquee-wrapper {
+  overflow: hidden;
+  background: var(--color-accent);
+  border-top: var(--border-thick);
+  border-bottom: var(--border-thick);
+  color: var(--color-black);
+  padding: var(--spacing-sm) 0;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.marquee-content {
+  display: inline-flex;
+  gap: 4rem;
+  animation: marquee var(--marquee-duration) linear infinite;
+  will-change: transform;
+}
+
+.marquee-content span {
+  padding: 0 2rem;
+}
+
+/* Ключевые кадры для бесконечной прокрутки */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Пауза анимации при наведении — улучшает UX */
+.marquee-wrapper:hover .marquee-content {
+  animation-play-state: paused;
+}
+
+/* ========================================
+   Утилиты и база для будущих секций
+   ======================================== */
+
+.site-main {
+  min-height: 100vh;
+  padding: var(--spacing-lg);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Адаптивность для мобильных (базовая) */
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;
+    gap: var(--spacing-md);
+    align-items: flex-start;
+  }
+  
+  .nav-list {
+    gap: var(--spacing-sm);
+  }
+  
+  .nav-link {
+    font-size: 0.9rem;
+    padding: 0.4rem 0.8rem;
+  }
+  
+  .marquee-content {
+    gap: 2rem;
+  }
+}
